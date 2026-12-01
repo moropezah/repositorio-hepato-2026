@@ -274,8 +274,11 @@ const CALCS=[
   if(v.circ==='3h') t+=' El vasopresor solo para HRS-AKI no es falla circulatoria en la definición global (sí en CLIF-OF).';
   t+=`<br><b>EASL-CLIF</b>: fallas por CLIF-OF <b>${lista}</b>; mortalidad a 28 días del grado ~${mort.replace('~','')}.`;
   if(gG!==g) t+=` <b>Las definiciones discrepan</b> (${ga} global frente a ${ge} EASL-CLIF): típico en la falla renal aislada sin falla hepática o en la falla hepática con disfunción no considerada por CLIF-OF.`;
+  /* mortalidad estimada (Jalan, J Hepatol 2014): P = 1 − exp(−CI(t) × exp(b(t) × CLIF-C ACLF)) */
+  const MC=[[28,0.0022,0.0995],[90,0.0079,0.0869],[180,0.0115,0.0824],[365,0.0231,0.0731]].map(([d,ci,b])=>[d,100*(1-Math.exp(-ci*Math.exp(b*score)))]);
+  if(g||gG) t+=`<table><tr><th>Mortalidad estimada por CLIF-C ACLF (${Math.round(score)} puntos)</th><th></th></tr>${MC.map(([d,p])=>`<tr><td>${d===365?'1 año':d+' días'}</td><td><b>${fmt(p,0)} %</b></td></tr>`).join('')}</table>Fórmula: P = 1 − exp[−CI(t) × exp(b(t) × CLIF-C ACLF)]; CI y b a 28, 90, 180 y 365 días: 0,0022 y 0,0995 · 0,0079 y 0,0869 · 0,0115 y 0,0824 · 0,0231 y 0,0731. Es la mortalidad sin trasplante de la cohorte CANONIC: recalcular a los días 3–7, que predice mejor que el ingreso.`;
   t+=(g||gG)?' <b>CLIF-C ACLF</b>: el score pronóstico más validado (consenso 2026); recalcular a los días 3–7. &gt; 64 persistente pese a soporte máximo, o AARC &gt; 10, identifica pronóstico extremo sin trasplante. ACLF-3: no indicar corticoides por hepatitis alcohólica; con 2 fallas la respuesta es ≤ 40 %, decidir caso a caso.':' Sin ACLF: usar CLIF-C AD.';
-  return {vals:[V('Global 2026',ga,cls(gG)),V('EASL-CLIF',ge,cls(g)),V('CLIF-OF',of,''),V('CLIF-C ACLF',(g||gG)?Math.round(score):'—',(g||gG)?(score>64?'bad':'mid'):'')],txt:t}},
+  return {vals:[V('Global 2026',ga,cls(gG)),V('EASL-CLIF',ge,cls(g)),V('CLIF-OF',of,''),V('CLIF-C ACLF',(g||gG)?Math.round(score):'—',(g||gG)?(score>64?'bad':'mid'):''),V('Mortalidad 28 días',(g||gG)?fmt(MC[0][1],0)+' %':'—',(g||gG)?(MC[0][1]>=50?'bad':'mid'):'')],txt:t}},
  ref:'ACLF multisociety consensus (EASL, AASLD, APASL, ALEH, SOLDA). J Hepatol 2026; doi 10.1016/j.jhep.2026.09.005 · Moreau R et al. Gastroenterology 2013 (CANONIC) · Jalan R et al. J Hepatol 2014;61:1038 (CLIF-C ACLF).'},
 
 {id:'aarc',g:'Cirrosis',t:'AARC-ACLF score',d:'Score del consorcio APASL basado en la falla hepática y el lactato; dinámico durante la primera semana.',
