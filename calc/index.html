@@ -168,6 +168,21 @@ function metroticket(N,mx,afp){ /* N: nódulos viables ≥ 1 cm · mx: diámetro
   const f5=MT2.bA.map((x,i)=>sv(x,MT2.bN[i],MT2.h5[i]));
   return {s1:sv(bA,bN,prom(MT2.h1)),s3:sv(bA,bN,prom(MT2.h3)),s5:sv(bA,bN,prom(MT2.h5)),min:Math.min(...f5),max:Math.max(...f5),sn:sn};
 }
+/* VOCAL-Penn (Mahmud, Hepatology 2021; decompensación: Clin Gastroenterol Hepatol 2022). Regresiones logísticas con
+   splines cúbicas restringidas de 3 nudos; coeficientes de la implementación de gastroagi.com (coinciden con los OR de la tabla 3). */
+const VP_rcs=(x,a,b,c)=>{const p=v=>Math.max(v,0)**3;return (p(x-a)-(p(x-b)*(c-a)-p(x-c)*(b-a))/(c-b))/(c-a)**2;};
+const VP_K={alb:[2.7,3.7,4.4],plt:[74,153,269],bil:[0.39,0.75,1.8]};
+const VP_M={
+ m30:{b0:-5.472096,asa:1.061725,urg:0.927904,edad:0,alb:-0.5181509,albS:-1.000672,plt:-0.0075185,pltS:0.0036657,bil:0.1448936,bilS:0,obes:-0.7541669,masld:0.8268748,cat:{lap:0,ab:1.56071,pa:0.7418021,vas:0.9165415,ort:1.464183,car:1.893621}},
+ m90:{b0:-7.381628,asa:0.6891587,urg:0.6246303,edad:0.0365738,alb:-0.4851036,albS:-0.9821122,plt:0,pltS:0,bil:0,bilS:0,obes:0,masld:0.82691,cat:{lap:0,ab:1.349889,pa:0.2480613,vas:1.054497,ort:1.067452,car:1.26527}},
+ m180:{b0:-6.169259,asa:0.850114,urg:0,edad:0.0293034,alb:-0.4560354,albS:-0.4166421,plt:-0.003719,pltS:-0.0000004196,bil:0,bilS:0,obes:-0.5176601,masld:0,cat:{lap:0,ab:0.8838124,pa:0.197697,vas:0.4630691,ort:0.1229086,car:0.4320639}},
+ desc:{b0:-2.287235,asa:0.2988972,urg:0.5076108,edad:0.0069088,alb:-0.4460345,albS:-0.4612017,plt:-0.0054196,pltS:0.0021578,bil:1.361681,bilS:-1.746094,obes:-0.1820302,masld:0.2481661,cat:{lap:0,ab:0.6117639,pa:-0.1508734,vas:-0.4641384,ort:-0.3442967,car:-0.1648213}}};
+function vocalPenn(v){ /* v: edad, alb g/dL, plt ×10³/µL, bil mg/dL, asa 2–4, urg, obes, masld, cat */
+  const lp=m=>m.b0+m.asa*v.asa+(v.urg?m.urg:0)+m.edad*v.edad+m.alb*v.alb+m.albS*VP_rcs(v.alb,...VP_K.alb)+m.plt*v.plt+m.pltS*VP_rcs(v.plt,...VP_K.plt)+m.bil*v.bil+m.bilS*VP_rcs(v.bil,...VP_K.bil)+(v.obes?m.obes:0)+(v.masld?m.masld:0)+m.cat[v.cat];
+  const lg=x=>1/(1+Math.exp(-x)), p30=lg(lp(VP_M.m30)), q90=lg(lp(VP_M.m90)), q180=lg(lp(VP_M.m180)), s90=(1-p30)*(1-q90);
+  return {m30:100*p30,m90:100*(1-s90),m180:100*(1-s90*(1-q180)),desc:100*lg(lp(VP_M.desc)),
+    fuera:v.edad<40||v.edad>85||v.alb<1.5||v.alb>5||v.bil<0.2||v.bil>5||v.plt<30||v.plt>450};
+}
 const CALCS=[
 /* ---------- cirrosis ---------- */
 {id:'child',g:'Cirrosis',t:'Child-Pugh',d:'Clasificación de función hepática en cirrosis.',
@@ -352,6 +367,17 @@ const CALCS=[
   return {vals:[V('Riesgo de recurrencia',rc,cls)],txt:dur+'<br>'+txt+extra+'<br>Endoscopía al diagnóstico; sin várices de alto riesgo, repetir a los 12 meses y luego cada 2 años (se evita si la rigidez esplénica es &lt; 40 kPa). ACOD contraindicados en SAF doble o triple positivo, embarazo y filtración &lt; 30 mL/min.'}},
  ref:'Baveno VIII – J Hepatol 2026;85:993-1018, enunciados 9.1–9.15, Fig. 5 y tabla S4.'},
 
+{id:'vocal',g:'Cirrosis',t:'VOCAL-Penn: mortalidad posoperatoria en cirrosis',d:'Probabilidad de muerte a 30, 90 y 180 días y de descompensación a 90 días después de una cirugía no hepática, según la cirugía, el ASA y el laboratorio.',
+ i:[n('edad','Edad','años','62'),n('alb','Albúmina','g/dL','3.4'),n('bil','Bilirrubina total','mg/dL','1.2'),n('plt','Plaquetas','×10³/µL','110'),
+    s('asa','ASA',[['2','2: enfermedad sistémica leve'],['3','3: enfermedad sistémica grave'],['4','4: amenaza constante para la vida']]),
+    s('cat','Tipo de cirugía',[['lap','Abdominal laparoscópica'],['ab','Abdominal abierta'],['pa','Pared abdominal (hernias)'],['vas','Vascular'],['ort','Ortopédica mayor'],['car','Torácica o cardíaca']]),
+    c('urg','Cirugía de urgencia'),c('masld','Cirrosis por MASLD'),c('obes','IMC ≥ 30')],
+ f(v){ if(!need(v,['edad','alb','bil','plt']))return null;
+  const r=vocalPenn({edad:v.edad,alb:v.alb,bil:v.bil,plt:v.plt,asa:+v.asa,urg:v.urg,obes:v.obes,masld:v.masld,cat:v.cat});
+  const cl=p=>p>=15?'bad':p>=5?'mid':'ok';
+  return {vals:[V('Muerte 30 días',fmt(r.m30,1)+' %',cl(r.m30)),V('Muerte 90 días',fmt(r.m90,1)+' %',cl(r.m90)),V('Muerte 180 días',fmt(r.m180,1)+' %',cl(r.m180)),V('Descompensación 90 días',fmt(r.desc,1)+' %',r.desc>=30?'bad':r.desc>=15?'mid':'ok')],
+   txt:`${r.fuera?'<b>Fuera del rango de derivación</b> (edad 40–85, albúmina 1,5–5, bilirrubina 0,2–5, plaquetas 30–450): la cifra es una extrapolación. ':''}Las mortalidades a 90 y 180 días son acumuladas (incluyen la de 30 días). El modelo no fija puntos de corte: compare escenarios (laparoscópica frente a abierta, electiva antes de que se vuelva urgente) y decida con hepatología y anestesia.<br>Modelo: regresión logística por ventana, con albúmina, plaquetas y bilirrubina como splines cúbicas restringidas (nudos: albúmina 2,7 · 3,7 · 4,4; plaquetas 74 · 153 · 269; bilirrubina 0,39 · 0,75 · 1,8); 90 y 180 días son modelos condicionales a sobrevivir la ventana previa, combinados por probabilidad total.`}},
+ ref:'Mahmud N, et al. Hepatology. 2021;73:204-218 (doi 10.1002/hep.31558) · Mahmud N, et al. Liver Transpl. 2021;27:961-970 (validación externa) · Mahmud N, et al. Clin Gastroenterol Hepatol. 2022;20:e1121 (descompensación) · Coeficientes: implementación de gastroagi.com.'},
 {id:'cirugia',g:'Cirrosis',t:'Riesgo quirúrgico en cirrosis',d:'Orientación por Child-Pugh, MELD y tipo de cirugía; la estimación individual se hace con VOCAL-Penn.',
  i:[s('cp','Child-Pugh',[['A','A'],['B','B'],['C','C']]),n('meld','MELD','','14'),
     s('tipo','Tipo de cirugía',[['pa','Pared abdominal (hernias)'],['lap','Abdominal laparoscópica'],['ab','Abdominal abierta'],['vas','Vascular'],['ort','Ortopédica mayor'],['car','Torácica o cardíaca']]),
@@ -362,7 +388,7 @@ const CALCS=[
   const etq=['Bajo','Intermedio','Alto'][nivel];
   const cond=['Operar con manejo perioperatorio estándar en centro con hepatología.','Optimizar antes: control de ascitis, nutrición, corrección de sodio y función renal; decidir en equipo con hepatología. Considerar alternativas menos invasivas.','Evitar la cirugía electiva; evaluar trasplante primero o en conjunto. Si es urgente, centro con trasplante y UPC.'][nivel];
   return {vals:[V('Riesgo',etq,['ok','mid','bad'][nivel]),V('Mortalidad (Child)',cpM,''),V('Mortalidad 30 d (MELD)',mM,'')],
-   txt:`${cond}<br>La cirugía abdominal abierta, cardíaca y la de urgencia elevan el riesgo; la hernia umbilical con ascitis se repara con la ascitis controlada (TIPS previo en casos seleccionados).<br>Para una probabilidad individual a 30, 90 y 180 días use la <a href="https://www.vocalpennscore.com/" target="_blank" rel="noopener">calculadora oficial VOCAL-Penn</a> (edad, ASA, tipo de cirugía, urgencia, MASLD, albúmina, plaquetas, bilirrubina, obesidad): su fórmula usa splines no publicadas en el texto del artículo.`}},
+   txt:`${cond}<br>La cirugía abdominal abierta, cardíaca y la de urgencia elevan el riesgo; la hernia umbilical con ascitis se repara con la ascitis controlada (TIPS previo en casos seleccionados).<br>Para la probabilidad individual a 30, 90 y 180 días use la calculadora <a href="#vocal">VOCAL-Penn</a>.`}},
  ref:'Garrison RN, Ann Surg 1984 (Child) · Teh SH, Gastroenterology 2007 (Mayo/MELD) · Mahmud N, Hepatology 2021;73:204 (VOCAL-Penn) · Northup PG, AGA CPU 2019.'},
 
 {id:'lfi',g:'Cirrosis',t:'Liver Frailty Index (interpretación)',d:'Categoría y conducta a partir del LFI obtenido en la calculadora oficial (prensión, levantarse 5 veces de la silla, equilibrio).',
@@ -721,6 +747,12 @@ tvpnc:{uso:'s',
  ojo:'No aplica a trombosis portal en cirrosis (ver bloque 3).',
  ej:[{l:'Riesgo alto (NMP)',v:{pm:'ma',rec:'nd'}},{l:'Riesgo intermedio',v:{pm:'nm',prov:true,rec:'inc',ext:true}},{l:'Provocada y resuelta',v:{pm:'no',prov:true,res:true,rec:'c3'}}]},
 
+vocal:{uso:'s',
+ que:'Probabilidad de muerte a 30, 90 y 180 días y de descompensación a 90 días tras cirugía no hepática en cirrosis.',
+ cuando:'Evaluación preoperatoria de todo cirrótico que va a cirugía mayor; reemplaza al Mayo (que sobreestima el riesgo) y al Child o el MELD (que ignoran el tipo de cirugía).',
+ ojo:'ASA ordinal real (2, 3 o 4): no colapsarlo. Las plaquetas son el marcador de hipertensión portal (intercambiables con la ascitis en el modelo), no sumar ascitis aparte. La obesidad <b>baja</b> el riesgo (paradoja de la obesidad): asociación, no razón para tranquilizar. Derivado en veteranos de EE. UU. (97 % hombres); validación externa con C ~0,82 a 90 días. Los nudos de las plaquetas difieren entre artículo y calculadora: aquí se usan los de la implementación pública; compara con vocalpennscore.com si la cifra es decisiva.',
+ esc:(v,r)=>{const p=parseFloat(String(r.vals[0].v).replace(',','.'));return {h:['Mortalidad a 30 días','Lectura (orientativa; el modelo no fija cortes)'],rows:[['&lt; 5 %','Riesgo aceptable para cirugía indicada'],['5–15 %','Optimizar, preferir abordaje menos invasivo, decidir en equipo'],['≥ 15 %','Evitar la electiva; evaluar trasplante o alternativa no quirúrgica']],on:p<5?0:p<15?1:2}},
+ ej:[{l:'Hernia electiva, Child A',v:{edad:60,alb:3.9,bil:0.8,plt:160,asa:'3',cat:'pa',obes:true}},{l:'Colecistectomía laparoscópica',v:{edad:58,alb:3.5,bil:1.1,plt:110,asa:'3',cat:'lap'}},{l:'Colectomía abierta urgente',v:{edad:68,alb:2.8,bil:2.2,plt:70,asa:'4',cat:'ab',urg:true}},{l:'Prótesis de cadera, MASLD',v:{edad:71,alb:3.3,bil:1.0,plt:95,asa:'3',cat:'ort',masld:true}}]},
 cirugia:{uso:'s',
  que:'Orienta el riesgo de una cirugía no hepática en cirrosis por Child-Pugh, MELD, tipo de cirugía y urgencia.',
  cuando:'Evaluación preoperatoria; para una probabilidad individual usar VOCAL-Penn (enlace en el resultado).',
