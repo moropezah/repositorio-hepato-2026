@@ -1,6 +1,6 @@
 {
   "titulo": "Hepatología 2026",
-  "actualizado": "noviembre 2026",
+  "actualizado": "diciembre 2026",
   "grupos": [
     {
       "nombre": "Bases",
@@ -138,6 +138,13 @@
           "titulo": "Lesiones hepáticas benignas, quísticas e infecciosas",
           "corto": "Lesiones benignas · quistes · abscesos",
           "archivo": "b15_benignas.html"
+        },
+        {
+          "id": "b20",
+          "num": 20,
+          "titulo": "Placa ductal, poliquistosis, parasitosis, tumores malignos no HCC y cirugía hepática",
+          "corto": "Placa ductal · poliquistosis · parásitos · cirugía",
+          "archivo": "b20_placa_ductal_parasitos_cirugia.html"
         },
         {
           "id": "b16",
