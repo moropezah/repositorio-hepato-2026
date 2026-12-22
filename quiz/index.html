@@ -187,7 +187,7 @@ textarea.dump{width:100%;min-height:180px;font:12px var(--mono);background:var(-
 
 <header class="top">
   <div class="row">
-    <div class="brand">Quiz Hepatología <small>2026 · 272 casos · 16 bloques</small></div>
+    <div class="brand">Quiz Hepatología <small>2026 · 277 casos · 16 bloques</small></div>
     <span class="spacer"></span>
     <span id="syncState" class="sync" title="Estado de guardado">● local</span>
     <button class="btn ghost" id="themeBtn" type="button" aria-label="Cambiar tema">◐ Tema</button>
@@ -2721,7 +2721,53 @@ c:1,
 e:"Sobrecarga <b>secundaria</b> con compromiso <b>miocárdico</b> (T2* &lt; 20 ms). La anemia impide sangrar: <b>quelantes</b>. La deferiprona quela bien el corazón (control semanal de neutrófilos por agranulocitosis).",
 w:{0:"La anemia lo impide.",2:"El patrón esplénico es de sobrecarga macrofágica, no HFE.",3:"Insuficiente."},
 p:"Deferasirox: vigilar riñón e hígado. Deferoxamina: Yersinia y mucormicosis.",
-r:"Fichas técnicas FDA · EASL hemocromatosis 2022"}
+r:"Fichas técnicas FDA · EASL hemocromatosis 2022"},
+
+/* ---------- Tandas 3 y 4 del resumen de colegas (2026-12-22) ---------- */
+{id:"PQ10",b:"OT",t:"Placa ductal, quistes y parásitos",n:"R",md:"E",
+q:"Mujer de 24 años con ictericia leve que apareció al iniciar anticonceptivos orales. Bilirrubina 3,8 mg/dL (directa 2,9), FA, GGT y transaminasas normales. La laparoscopía por otra causa mostró un hígado negro. ¿Diagnóstico?",
+o:["Síndrome de Rotor","Síndrome de Dubin-Johnson","Gilbert","Colestasis por estrógenos con ductopenia"],
+c:1,
+e:"Hiperbilirrubinemia <b>conjugada</b> aislada, empeora con anticonceptivos y embarazo, con <b>hígado negro</b> por pigmento lisosomal: <b>Dubin-Johnson</b> (ABCC2/MRP2). Coproporfirina urinaria total normal con &gt; 80 % de isómero I. Benigno.",
+w:{0:"En Rotor el hígado es de color normal y la coproporfirina total sube.",2:"Gilbert es no conjugada.",3:"La FA y la GGT son normales."},
+p:"Crigler-Najjar 2 (no conjugada 6–20 mg/dL) baja con fenobarbital.",
+r:"EASL cholestatic liver diseases 2009 · revisión de hiperbilirrubinemias hereditarias"},
+
+{id:"AI16",b:"ET",t:"Autoinmunes",n:"F",md:"E",
+q:"Hombre de 66 años con ictericia indolora, IgG4 2,8 veces el límite superior, páncreas «en salchicha» y estenosis hiliar y del colédoco distal. Citología del cepillado negativa. Mejora con prednisona, pero recae dos veces al bajar la dosis. ¿Qué es correcto?",
+o:["Es CEP: colangiorresonancia anual y colonoscopía","Colangitis por IgG4 (Nakazawa tipo 3); para mantención, inmunosupresor ahorrador como rituximab o inebilizumab (MITIGATE: −87 % de brotes)","Colangiocarcinoma: la respuesta a corticoides no cambia nada","Debe operarse siempre"],
+c:1,
+e:"Estenosis hiliar más distal con pancreatitis autoinmune tipo 1 e IgG4 alta: <b>Nakazawa tipo 3</b>. Recae en ~50 %: mantención con corticoide en dosis baja, azatioprina o depleción de linfocitos B. El <b>inebilizumab</b> (anti-CD19) redujo el riesgo de brote 87 % frente a placebo.",
+w:{0:"La CEP no responde así a corticoides ni se asocia a pancreatitis autoinmune.",2:"Siempre descartar cáncer, pero la respuesta a corticoides y el cuadro apoyan IgG4.",3:"El manejo es médico."},
+p:"Tipo 4 (solo hiliar) es el que más se confunde con colangiocarcinoma perihiliar.",
+r:"Stone JH et al. NEJM 2025 (MITIGATE) · Nakazawa 2012"},
+
+{id:"TX17",b:"OT",t:"Trasplante",n:"F",md:"X",
+q:"Trasplantado por HCC dentro de Milán. Explante: 2 nódulos viables, el mayor de 3 cm, sin invasión microvascular. AFP al trasplante 45 ng/mL. ¿RETREAT y conducta?",
+o:["RETREAT 2: riesgo bajo; vigilancia con imagen y AFP según protocolo de bajo riesgo","RETREAT 5: riesgo alto; quimioterapia adyuvante","RETREAT 0: no requiere vigilancia","No aplica si estaba dentro de Milán"],
+c:0,
+e:"AFP 21–99 = 1; sin invasión microvascular = 0; diámetro mayor + número = 3 + 2 = 5 → 1 punto. <b>Total 2</b>: riesgo bajo. RETREAT ≥ 5 tiene recurrencia a 3 años de ~29 %.",
+w:{1:"Mal sumado; tampoco hay adyuvancia estándar.",2:"Hay tumor viable y AFP &gt; 20.",3:"Se validó justamente en pacientes dentro de Milán."},
+p:"Componentes: AFP al trasplante, invasión microvascular, diámetro mayor viable + número de tumores viables.",
+r:"Mehta N et al. JAMA Oncol 2017"},
+
+{id:"DI16",b:"ET",t:"DILI",n:"R",md:"X",
+q:"Hombre de 70 años con colestasis 4 semanas después de flucloxacilina. HLA-B*57:01 negativo. ¿Qué implica?",
+o:["Confirma otra causa","Hace improbable la DILI por flucloxacilina y obliga a buscar otras causas","Es irrelevante para flucloxacilina","Indica reexposición segura"],
+c:1,
+e:"El <b>HLA-B*57:01</b> tiene alto valor predictivo negativo para la DILI por flucloxacilina: si es negativo, la causalidad es poco probable. Un positivo apoya, pero no prueba.",
+w:{0:"No confirma nada por sí solo.",2:"Es la asociación HLA más fuerte en DILI.",3:"Nunca se reexpone."},
+p:"Amoxicilina-clavulánico: HLA-DRB1*15:01. Alopurinol: HLA-B*58:01.",
+r:"EASL DILI 2019"},
+
+{id:"PH16",b:"BA",t:"Perfil hepático y FHA",n:"R",md:"E",
+q:"Hombre de 72 años con insuficiencia cardíaca, ingresado por fibrilación auricular rápida con hipotensión. Al día 2: ALT 3.900 U/L, LDH 4.200 U/L, INR 1,9, creatinina en alza. Al día 4, ALT 1.200 U/L. ¿Diagnóstico?",
+o:["Hepatitis viral aguda","Hepatitis isquémica («hígado de shock»)","DILI por amiodarona oral","Colangitis aguda"],
+c:1,
+e:"Transaminasas en miles con caída rápida (&gt; 50 % en 72 h), LDH muy alta (ALT/LDH &lt; 1,5), INR alto y lesión renal tras hipotensión, sobre un hígado congestivo: <b>hepatitis isquémica</b>. Se trata la causa hemodinámica.",
+w:{0:"La viral baja lentamente y tiene LDH menor.",2:"La oral da esteatohepatitis; la IV puede dar hepatitis aguda, pero el contexto es isquémico.",3:"Patrón colestásico con dolor y fiebre."},
+p:"La hepatopatía congestiva crónica da colestasis moderada y ascitis con proteínas ≥ 2,5 g/dL.",
+r:"Henrion J. Hypoxic hepatitis. Liver Int 2012"}
 ];
 
 </script>
