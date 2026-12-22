@@ -229,5 +229,33 @@ c:1,
 e:"Cumple Runyon y además <b>CEA &gt; 5 ng/mL y fosfatasa alcalina &gt; 240 U/L</b> en ascitis: sugiere <b>peritonitis secundaria por perforación</b> (sensibilidad 92 %, especificidad 88 %).",
 w:{0:"Trataría una perforación como PBE.",2:"El retraso aumenta la mortalidad.",3:"No es una situación de profilaxis."},
 p:"Flora polimicrobiana en el Gram es otra pista de perforación.",
-r:"Wu SS et al. J Hepatol 2001 · AASLD 2021"}
+r:"Wu SS et al. J Hepatol 2001 · AASLD 2021"},
+
+/* ---------- Tanda 2 del resumen de colegas (2026-12-22) ---------- */
+{id:"VI17",b:"ET",t:"Hepatitis virales",n:"F",md:"E",
+q:"Hombre de 46 años con VHB HBeAg negativo, sin cirrosis (rigidez 6 kPa), con entecavir hace 4 años, DNA indetectable y HBsAg cuantitativo 850 UI/mL. Pregunta por bepirovirsén. ¿Qué es correcto?",
+o:["No es candidato: exige HBsAg negativo","Es candidato: 24 semanas de bepirovirsén agregado al análogo; cura funcional ~25 % con HBsAg ≤ 1.000 UI/mL","Reemplaza al entecavir desde el primer día","Solo está aprobado en cirrosis compensada"],
+c:1,
+e:"Aprobado por la FDA (octubre 2026) para adultos <b>sin cirrosis</b>, con ≥ 6 meses de análogo, DNA suprimido y <b>HBsAg ≤ 3.000 UI/mL</b>, agregado al análogo. En B-Well la cura funcional fue ~19–20 %, y 25–28 % con HBsAg basal ≤ 1.000.",
+w:{0:"Si ya perdió el HBsAg no lo necesita.",2:"Se agrega, no reemplaza.",3:"La cirrosis lo excluye."},
+p:"Vigilar brotes de hepatitis y plaquetas durante el tratamiento.",
+r:"Hou J et al. NEJM 2026 (B-Well 1 y 2) · FDA 2026"},
+
+{id:"MA16",b:"ET",t:"MASLD y alcohol",n:"F",md:"X",
+q:"Candidato a trasplante precoz por hepatitis alcohólica grave sin respuesta a corticoides: bebía 12 tragos al día, sin rehabilitaciones previas, sin problemas legales y sin otras drogas. ¿SALT score e interpretación?",
+o:["4: bajo riesgo de consumo sostenido postrasplante (valor predictivo negativo ~95 %)","8: alto riesgo, contraindica el trasplante","0: no aplica sin rehabilitación previa","4: confirma que no habrá recaída"],
+c:0,
+e:"&gt; 10 tragos/día suma 4; el resto, 0. <b>SALT &lt; 5</b> tiene valor predictivo negativo ~95 % para consumo sostenido. Un SALT ≥ 5 tiene valor predictivo positivo de solo 25 %: no excluye por sí solo.",
+w:{1:"Mal sumado.",2:"Sí aplica; solo suma lo presente.",3:"Predice bajo riesgo, no ausencia de recaída."},
+p:"Componentes: &gt; 10 tragos/día +4, ≥ 2 rehabilitaciones +4, legales +2, otras drogas +1.",
+r:"Lee BP et al. Hepatology 2019"},
+
+{id:"MT16",b:"ET",t:"Metabólicas",n:"R",md:"E",
+q:"Paciente con talasemia mayor politransfundido, ferritina 3.200 µg/L, Hb 8 g/dL. RM: hierro en hígado y bazo, T2* cardíaco 14 ms. ¿Conducta?",
+o:["Flebotomías semanales","Quelación (p. ej., deferiprona, con buena acción cardíaca, o combinación con deferoxamina)","Genotipo HFE y flebotomías si es C282Y","Solo dieta pobre en hierro"],
+c:1,
+e:"Sobrecarga <b>secundaria</b> con compromiso <b>miocárdico</b> (T2* &lt; 20 ms). La anemia impide sangrar: <b>quelantes</b>. La deferiprona quela bien el corazón (control semanal de neutrófilos por agranulocitosis).",
+w:{0:"La anemia lo impide.",2:"El patrón esplénico es de sobrecarga macrofágica, no HFE.",3:"Insuficiente."},
+p:"Deferasirox: vigilar riñón e hígado. Deferoxamina: Yersinia y mucormicosis.",
+r:"Fichas técnicas FDA · EASL hemocromatosis 2022"}
 ];
