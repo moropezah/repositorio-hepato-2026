@@ -9,6 +9,11 @@ Uso (desde la raíz del repositorio):  python3 fuentes/guia/actualizar.py
 Solo regenera guia-2026.html; no toca ningún otro módulo.
 """
 import json, re, html, pathlib, datetime
+MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]
+def mes_actual():
+    import datetime
+    h = datetime.date.today()
+    return f"{MESES[h.month-1]} {h.year}"
 
 AQUI = pathlib.Path(__file__).resolve().parent
 RAIZ = AQUI.parent.parent
@@ -133,7 +138,7 @@ doc = f"""<!DOCTYPE html>
   Cirrosis y Trasplante Hepático de Clínica Dávila 2026, contrastada con Baveno VIII y las guías EASL, AASLD, ACG y AGA vigentes,
   y con el marco chileno (GES, guías MINSAL, consensos ACHHEP) declarado donde cambia la conducta.</p>
   <div class="meta">
-    <div><b>Actualizado</b> · {cfg["actualizado"]}</div>
+    <div><b>Actualizado</b> · {mes_actual()}</div>
     <div><b>Nivel</b> · residente de gastroenterología</div>
     <div><b>Marco local</b> · GES 88 · MINSAL</div>
     <div><b>{escritos} de {total} bloques</b> · {nperlas} perlas · {nfc} flashcards · {npreg} preguntas</div>

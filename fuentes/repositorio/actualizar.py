@@ -8,6 +8,12 @@ Fuentes:
 Uso: python3 fuentes/repositorio/actualizar.py
 """
 import json, pathlib, re, sys
+MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]
+def mes_actual():
+    import datetime
+    h = datetime.date.today()
+    return f"{MESES[h.month-1]} {h.year}"
+
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 INDEX = RAIZ / "index.html"
@@ -31,6 +37,7 @@ def main():
         return f'<details class="ac" id="r-{n[0]}"'
     rapida = re.sub(r'<details class="ac"(?![^>]*\bid=)', _id, rapida)
     html = reemplazar(html, "RAPIDA", rapida)
+    html = re.sub(r"Actualizado [a-záéíóú]+ \d{4}", "Actualizado " + mes_actual(), html)  # portada: mes de la última actualización
 
     datos = json.loads((RAIZ / "fuentes/vademecum/farmacos.json").read_text(encoding="utf-8"))
     grupos = {g[0] for g in datos["grupos"]}
